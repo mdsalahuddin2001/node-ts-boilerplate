@@ -14,10 +14,10 @@
     }
   },
   "scripts": {
-    "build": "tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
-    "dev": "nodemon",
-    "start": "NODE_ENV=production node dist/src/app.js",
-    "start:prod": "pm2 start ecosystem.config.js",
+    "build": "node init && tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
+    "dev": "node init && nodemon",
+    "start": "node init && NODE_ENV=production node dist/src/app.js",
+    "start:prod": "node init && pm2 start ecosystem.config.js",
     "docker-dev:build": "docker compose -f docker-compose.dev.yml --env-file .env.development build",
     "docker-dev:up": "docker compose -f docker-compose.dev.yml --env-file .env.development up",
     "docker-prod:build": "docker compose -f docker-compose.prod.yml --env-file .env.production build",
